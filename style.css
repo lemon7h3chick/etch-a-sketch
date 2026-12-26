@@ -5,6 +5,8 @@
   margin: 0;
 
   color: #483432;
+
+  font-family: "Times New Roman";
 }
 
 body {
@@ -15,6 +17,22 @@ body {
 
 h1 {
   margin-bottom: 1rem;
+}
+
+.new-grid {
+  padding: 0.5rem 1rem;
+  margin-bottom: 1.5rem;
+
+  background-color: #96c1c5;
+
+  border: none;
+  border-radius: 0.5rem;
+
+  font-size: 1rem;
+}
+
+.dimension {
+  margin-bottom: 0.5rem;
 }
 
 .container {

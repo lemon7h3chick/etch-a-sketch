@@ -1,32 +1,53 @@
 const $ = (selector) => document.querySelector(selector);
-let size = 16;
 
-function main() {
-  const container = $(".container");
-  container.style.width = `calc(${size} * 40px + 2rem)`;
+const container = $(".container");
+const newGrid = $(".new-grid");
+const dimension = $(".dimension");
 
-  generateSquares(size);
-}
+generateSquares(16);
+
+newGrid.addEventListener("click", () => {
+  const input = prompt("Enter new grid size (1-100):");
+
+  if (input === null) return;
+
+  const trimmed = input.trim();
+  const newSize = Number(trimmed);
+
+  if (trimmed === "" || Number.isNaN(newSize)) {
+    alert("That's not a number! Please enter digits only.");
+    return;
+  }
+
+  if (!Number.isInteger(newSize) || newSize < 1 || newSize > 100) {
+    alert("Number out of range! Please enter a whole number from 1 to 100.");
+    return;
+  }
+
+  generateSquares(newSize);
+});
 
 function generateSquares(size) {
-  for (let i = 0; i < size; i++) {
-    for (let j = 0; j < size; j++) {
-      const square = document.createElement("div");
-      square.classList.add("square");
+  dimension.textContent = `${size}x${size}`;
+  container.style.width = `calc(${size} * 40px + 2rem)`;
+  container.innerHTML = "";
 
-      square.addEventListener("mouseenter", () => {
-        if (square.classList.contains("hovered")) {
-          square.style.backgroundColor = increaseColorOpacity(square, 0.1);
-          return;
-        }
+  for (let i = 0; i < size * size; i++) {
+    const square = document.createElement("div");
+    square.classList.add("square");
 
-        square.style.backgroundColor = getRandomRgba(0.1);
-        square.style.border = "none";
-        square.classList.add("hovered");
-      });
+    square.addEventListener("mouseenter", () => {
+      if (square.classList.contains("hovered")) {
+        square.style.backgroundColor = increaseColorOpacity(square, 0.1);
+        return;
+      }
 
-      $(".container").append(square);
-    }
+      square.style.backgroundColor = getRandomRgba(0.1);
+      square.style.border = "none";
+      square.classList.add("hovered");
+    });
+
+    $(".container").append(square);
   }
 }
 
@@ -48,5 +69,3 @@ function increaseColorOpacity(element, step) {
 
   element.style.backgroundColor = `rgba(${r}, ${g}, ${b}, ${newAlpha})`;
 }
-
-main();
