@@ -8,20 +8,23 @@
 }
 
 body {
-  padding: 1rem 1rem;
+  padding: 2rem;
 
   background: #fff0de;
+}
+
+h1 {
+  margin-bottom: 1rem;
 }
 
 .container {
   display: flex;
   flex-wrap: wrap;
-
-  border: 1px solid #694a47;
 }
 
 .square {
-  padding: 1rem;
+  width: 40px;
+  height: 40px;
 
   border: 1px solid #694a4722;
 }
